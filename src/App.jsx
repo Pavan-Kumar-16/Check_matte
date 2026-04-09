@@ -1,4 +1,5 @@
 import './index.css'
+import './i18n' // Import i18n configuration
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from './components/Navbar'
@@ -7,6 +8,7 @@ import Hero from './sections/Hero'
 import About from './sections/About'
 import Concept from './sections/Concept'
 import HowItWorks from './sections/HowItWorks'
+import TheAlmighty from './sections/TheAlmighty'
 import EliminationFinale from './sections/EliminationFinale'
 import Hosts from './sections/Hosts'
 import Footer from './components/Footer'
@@ -67,16 +69,13 @@ function App() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_top_right,_rgba(200,16,46,0.18),_transparent_35%)]" />
 
       <div className="relative overflow-hidden">
-        {/* Navbar 
-        <Navbar theme={theme} toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-        */}
         <Navbar />
         <main className="mx-auto max-w-7xl px-6 pb-16 pt-24 sm:px-8 lg:px-12">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <Hero />
           </motion.div>
 
-          {[About, Concept, HowItWorks, EliminationFinale, Hosts].map((Section, i) => (
+          {[About, Concept, HowItWorks, TheAlmighty, EliminationFinale, Hosts].map((Section, i) => (
             <motion.section
               key={i}
               initial="hidden"

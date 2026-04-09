@@ -1,15 +1,17 @@
+import Logo from './Logo'
+import { useTranslation } from 'react-i18next'
+
 export default function Footer() {
+  const { t } = useTranslation()
   return (
     <footer className="border-t border-red-900/30 bg-[#1A0A0A] py-10 text-red-100/50 shadow-[0_-10px_40px_rgba(139,0,0,0.15)]">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <div className="space-y-4">
           <div className="flex items-center gap-3 text-white">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-red-700 to-red-900 text-sm font-bold shadow-[0_0_16px_rgba(200,16,46,0.35)] border border-red-700/30">
-              CM
-            </span>
+            <Logo />
             <div>
               <p className="text-lg font-semibold uppercase tracking-[0.24em] text-white">CHECK MATE</p>
-              <p className="text-sm text-red-100/40">A strategic dating reality experience.</p>
+              <p className="text-sm text-red-100/40">{t('footerTagline')}</p>
             </div>
           </div>
         </div>

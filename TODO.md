@@ -1,0 +1,1 @@
+# TODO: Replace PNG Logo with Current SVG Logo&#10;&#10;- [x] Step 1: Update src/components/Logo.jsx to import and use src/assets/checkmate-app-icon.svg instead of the PNG.&#10;- [x] Step 2: Verify no other references to PNG.&#10;- [ ] Step 3: (Optional) Remove public/Gemini_Generated_Image_30g6cw30g6cw30g6.png.&#10;- [x] Step 4: Test with `npm run dev`.&#10;&#10;Task complete.

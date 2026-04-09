@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
-
-const navLinks = ['Home', 'About', 'Concept', 'How It Works', 'Contact']
+import { useTranslation } from 'react-i18next'
+import Logo from './Logo'
 
 function normalizeAnchor(item) {
   return item.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '')
@@ -11,7 +11,9 @@ function normalizeAnchor(item) {
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const { t, i18n } = useTranslation()
   const isHome = location.pathname === '/'
+  const navLinks = [t('home'), t('about'), t('concept'), t('howItWorks'), t('contact')]
 
   return (
     <motion.nav
@@ -24,9 +26,7 @@ export default function Navbar() {
 
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-3 text-lg font-semibold uppercase tracking-[0.24em] text-white">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-red-700 to-red-900 text-sm font-black shadow-[0_0_20px_rgba(200,16,46,0.4)] border border-red-600/30">
-            CM
-          </span>
+          <Logo />
           <span>CHECK MATE</span>
         </Link>
 
@@ -61,8 +61,9 @@ export default function Navbar() {
                 : 'text-red-100/60 hover:text-white'
             }`}
           >
-            Rules & Regulations
+            {t('rules')}
           </Link>
+
         </div>
 
         {/* MOBILE BUTTON */}
@@ -113,7 +114,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="block rounded-xl border border-red-700/40 bg-red-950/40 px-4 py-3 text-base text-red-300 transition hover:border-red-600/60 hover:bg-red-900/50"
             >
-              Rules & Regulations
+              {t('rules')}
             </Link>
           </div>
         </div>

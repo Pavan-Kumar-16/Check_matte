@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -6,6 +7,7 @@ const fadeUp = {
 }
 
 export default function Hero() {
+  const { t } = useTranslation()
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-[#1A0A0A] text-white">
       
@@ -41,31 +43,28 @@ export default function Hero() {
             className="space-y-8"
           >
 
-            {/* 🔖 Badge */}
+            {/* 🔖 Badge
             <span className="inline-flex rounded-full border border-red-700/40 bg-red-950/50 px-4 py-2 text-xs uppercase tracking-[0.32em] text-red-300/80">
               A Youth Driven Dating Reality Show
-            </span>
+            </span> */}
 
-            {/* 🏆 Title */}
+            {/* 🏆 Title
             <h1 className="font-['Playfair_Display'] text-5xl font-black uppercase tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl">
               CHECK MATE
               <span className="block text-4xl font-semibold italic text-red-400 sm:text-5xl lg:text-6xl">
                 – Jack of Hearts
               </span>
-            </h1>
+            </h1> */}
 
-            {/* ❤️ Divider */}
+            {/* ❤️ Divider
             <div className="flex items-center gap-3 max-w-xs">
               <div className="h-px flex-1 bg-gradient-to-r from-red-600/60 to-transparent" />
               <span className="text-red-500 text-sm">♥</span>
               <span className="text-red-500 text-sm">♟</span>
               <span className="text-red-500 text-sm">♥</span>
-            </div>
+            </div> */}
 
-            {/* 📄 Description */}
-            <p className="max-w-2xl text-base leading-8 text-red-100/60 sm:text-lg">
-              Step into a cinematic arena where strategy, romance, and high-stakes drama collide. The ultimate dating competition for a new generation.
-            </p>
+         
 
             {/* 🚀 CTA Buttons */}
             <div className="flex flex-col gap-4 sm:flex-row">
@@ -75,7 +74,7 @@ export default function Hero() {
                 href="#concept"
                 className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-red-700 to-red-900 px-8 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_0_30px_rgba(200,16,46,0.35)] transition hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(200,16,46,0.5)] border border-red-600/30"
               >
-                Explore the Show
+                {t('exploreShow')}
               </a>
 
               {/* BUTTON */}
@@ -83,7 +82,7 @@ export default function Hero() {
                 type="button"
                 className="inline-flex items-center justify-center rounded-full border border-red-800/40 bg-red-950/30 px-8 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-red-200 transition hover:border-red-600/60 hover:bg-red-900/40"
               >
-                Coming Soon
+                {t('comingSoon')}
               </button>
 
             </div>
