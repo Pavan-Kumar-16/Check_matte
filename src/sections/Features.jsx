@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
+import { Users, Heart, Target, Shield } from 'lucide-react'
 
 const gameFeatures = [
-  { title: 'Tasks', description: 'Contestants compete in high-energy challenges that test chemistry, strategy, and emotional instinct.', icon: '♟️', number: '01' },
-  { title: 'Dates', description: 'Intimate moments staged like chapters in a romance thriller, each with high stakes.', icon: '♥️', number: '02' },
-  { title: 'Strategy', description: 'Every move is calculated; alliances form and betrayals play out like a chess match.', icon: '♞', number: '03' },
-  { title: 'Immunity', description: 'Powerful advantages protect players from elimination and shift the game\'s momentum.', icon: '🛡️', number: '04' }
+  { title: 'Tasks', description: 'Contestants compete in high-energy challenges that test chemistry, strategy, and emotional instinct.', icon: <Users className="w-5 h-5 text-red-500" />, number: '01' },
+  { title: 'Dates', description: 'Intimate moments staged like chapters in a romance thriller, each with high stakes.', icon: <Heart className="w-5 h-5 text-red-500" />, number: '02' },
+  { title: 'Strategy', description: 'Every move is calculated; alliances form and betrayals play out like a chess match.', icon: <Target className="w-5 h-5 text-red-500" />, number: '03' },
+  { title: 'Immunity', description: 'Powerful advantages protect players from elimination and shift the game\'s momentum.', icon: <Shield className="w-5 h-5 text-red-500" />, number: '04' }
 ]
 
 export default function Features() {

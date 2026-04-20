@@ -6,47 +6,45 @@
 
 /* ── CSS Variables ── */
 :root {
-  /* Light mode (default) */
+  /* Light mode (Requested Luxury Palette) */
   --bg-base:        #FAFAFA;
-  --bg-surface:     #FFF0F0;
+  --bg-surface:     #F5F5F5;
   --bg-elevated:    #FFFFFF;
 
-  --text-primary:   #1A0A0A;
-  --text-secondary: #3D1A1A;
-  --text-muted:     #7A3A3A;
+  --text-primary:   #111111;
+  --text-secondary: #555555;
+  --text-muted:     #888888;
 
-  --accent-primary: #C8102E;
-  --accent-dark:    #8B0000;
-  --accent-light:   #E63950;
-  --accent-blush:   #F7C5CE;
+  --accent-primary: #C1121F; /* Deep red */
+  --accent-secondary: #D00000; /* Bright red */
+  --accent-soft:    #FDEAEA;
 
-  --border-color:   rgba(200, 16, 46, 0.15);
-  --border-strong:  rgba(200, 16, 46, 0.4);
+  --border-color:   #E5E5E5;
+  --border-strong:  #CCCCCC;
 
-  --shadow-card:    0 8px 32px rgba(139, 0, 0, 0.12);
-  --shadow-glow:    0 0 40px rgba(200, 16, 46, 0.25);
+  --shadow-card:    0 10px 40px rgba(0, 0, 0, 0.05);
+  --shadow-glow:    0 0 30px rgba(193, 18, 31, 0.15);
 }
 
 .dark {
-  /* Dark mode */
+  /* Dark mode (Stay Premium) */
   --bg-base:        #1A0A0A;
-  --bg-surface:     #2A0F0F;
-  --bg-elevated:    #3D1A1A;
+  --bg-surface:     #241010;
+  --bg-elevated:    #2D1515;
 
   --text-primary:   #FAFAFA;
-  --text-secondary: #F7C5CE;
-  --text-muted:     #C08080;
+  --text-secondary: #D0A0A0;
+  --text-muted:     #8B4B4B;
 
-  --accent-primary: #E63950;
-  --accent-dark:    #C8102E;
-  --accent-light:   #FF6B85;
-  --accent-blush:   #5C1A28;
+  --accent-primary: #D00000;
+  --accent-secondary: #C1121F;
+  --accent-soft:    #3D1A1A;
 
-  --border-color:   rgba(230, 57, 80, 0.15);
-  --border-strong:  rgba(230, 57, 80, 0.4);
+  --border-color:   rgba(255, 255, 255, 0.08);
+  --border-strong:  rgba(255, 255, 255, 0.15);
 
-  --shadow-card:    0 8px 32px rgba(200, 16, 46, 0.2);
-  --shadow-glow:    0 0 40px rgba(230, 57, 80, 0.3);
+  --shadow-card:    0 10px 50px rgba(0, 0, 0, 0.5);
+  --shadow-glow:    0 0 50px rgba(193, 18, 31, 0.25);
 }
 
 /* ── Base Styles ── */

@@ -1,89 +1,108 @@
 import { motion } from 'framer-motion'
+import { Swords, Crown } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
-const cards = [
-  {
-    title: 'Elimination',
-    description: 'Discover the hidden Check, expose the antagonist, and send them home before they strike again.',
-    icon: '⚔️',
-    label: 'Spot the Check',
-    tag: 'The Reveal',
-  },
-  {
-    title: 'Finale',
-    description: 'The last confession lands with full weight — the winner is decided by truth, trust, and a final move.',
-    icon: '👑',
-    label: 'Final confession',
-    tag: 'The Crown',
-  }
-]
+export default function EliminationFinale({ isDarkMode }) {
+  const { t } = useTranslation()
 
-export default function EliminationFinale() {
+  const cards = [
+    {
+      title: t('elimCardTitle'),
+      description: t('elimCardDesc'),
+      icon: <Swords className="w-8 h-8 text-[var(--accent-primary)]" />,
+      label: t('elimCardLabel'),
+      tag: t('elimCardTag'),
+    },
+    {
+      title: t('finaleCardTitle'),
+      description: t('finaleCardDesc'),
+      icon: <Crown className="w-8 h-8 text-amber-500" />,
+      label: t('finaleCardLabel'),
+      tag: t('finaleCardTag'),
+    }
+  ]
+
   return (
-    <section id="elimination-finale" className="relative overflow-hidden rounded-[36px] border border-red-900/30 bg-[#1A0A0A] px-6 py-14 shadow-[0_40px_120px_rgba(139,0,0,0.25)] sm:px-10 sm:py-20 lg:px-14">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(200,16,46,0.12),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(139,0,0,0.1),_transparent_40%)]" />
+    <section id="elimination-finale" className="relative overflow-hidden rounded-[36px] border border-[var(--border-color)] bg-[var(--bg-base)] px-6 py-14 shadow-[var(--shadow-card)] sm:px-10 sm:py-20 lg:px-14">
+      {/* Background blend */}
+      <div className="absolute inset-0">
+        <div className={`absolute inset-0 ${isDarkMode ? 'bg-gradient-to-r from-[#2D0A0A] via-[#1A0A0A] to-[#0F0505]' : 'bg-[var(--bg-surface)]'}`} />
+        <div className="absolute top-1/3 left-1/4 h-96 w-96 rounded-full bg-[var(--accent-primary)]/5 blur-3xl" />
+      </div>
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-12 text-center">
-          <p className="text-sm uppercase tracking-[0.32em] text-red-400">Elimination & Finale</p>
-          <h2 className="mt-4 font-['Playfair_Display'] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            One reveal ends the game — one confession crowns the winner.
+          <p className="text-sm uppercase tracking-[0.32em] text-[var(--accent-primary)] font-bold">{t('elimFinaleSubtitle')}</p>
+          <h2 className="mt-4 font-['Playfair_Display'] text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            {t('elimFinaleTitle')}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-red-100/60 sm:text-lg">
-            Find the Check first, then watch the finale confession decide whose heart and strategy survive the board.
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[var(--text-secondary)] sm:text-lg">
+            {t('elimFinaleDesc')}
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {cards.map((card, index) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.75, delay: index * 0.15, ease: 'easeOut' }}
-              whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-2xl border border-red-900/30 bg-[#200A0A] p-8"
-              style={{ boxShadow: '0 8px 40px rgba(139,0,0,0.18), inset 0 1px 0 rgba(255,100,100,0.05)' }}
-            >
-              {/* Corner gradient */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-red-900/30 to-transparent rounded-bl-[60px]" />
-
-              {/* Hover top glow line */}
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-red-600/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              {/* Left accent bar */}
-              <div className="absolute left-0 inset-y-0 w-[3px] bg-gradient-to-b from-red-600/0 via-red-600 to-red-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-4 mb-6">
-                  {/* Icon */}
-                  <div className="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-950 border border-red-800/40 text-3xl shadow-inner">
-                    {card.icon}
+        <div className="grid gap-8 lg:grid-cols-2">
+          {cards.map((card, index) => {
+            const isFinale = index === 1;
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.75, delay: index * 0.15, ease: 'easeOut' }}
+                whileHover={{ scale: 1.02 }}
+                className={`group relative overflow-hidden rounded-[24px] border p-8 sm:p-10 transition-all duration-500 shadow-[var(--shadow-card)] ${
+                  isFinale 
+                    ? (isDarkMode ? 'border-amber-900/30 bg-gradient-to-br from-[#261405] via-[#1A0A02] to-[#0B0401]' : 'border-amber-200 bg-amber-50/30') 
+                    : 'border-[var(--border-color)] bg-[var(--bg-elevated)]'
+                }`}
+              >
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="flex items-center gap-5 mb-8">
+                    {/* Icon with glow */}
+                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border text-2xl shadow-inner ${
+                      isFinale 
+                        ? 'border-amber-800/30 bg-amber-950/20' 
+                        : 'border-[var(--border-color)] bg-[var(--bg-surface)]'
+                    }`}>
+                      {card.icon}
+                    </div>
+                    <div>
+                      {/* Tag pill */}
+                      <span className={`inline-block mb-2 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] ${
+                        isFinale 
+                          ? 'border-amber-800/30 bg-amber-950/20 text-amber-500' 
+                          : 'border-[var(--accent-primary)]/20 bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                      }`}>
+                        {card.tag}
+                      </span>
+                      <h3 className={`text-2xl sm:text-3xl font-bold ${
+                        isFinale ? 'text-amber-600' : 'text-[var(--accent-primary)]'
+                      }`}>{card.title}</h3>
+                    </div>
                   </div>
-                  <div>
-                    {/* Tag pill */}
-                    <span className="inline-block mb-1 rounded-full bg-red-900/40 border border-red-700/30 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.25em] text-red-300">
-                      {card.tag}
-                    </span>
-                    <h3 className="text-2xl font-semibold text-white">{card.title}</h3>
+
+                  <p className="text-base leading-relaxed text-[var(--text-secondary)] mb-8 flex-grow">
+                    {card.description}
+                  </p>
+
+                  {/* Bottom indicator */}
+                  <div className="mt-auto flex items-center gap-3">
+                    <span className={`h-1 w-6 rounded-full transition-all duration-300 group-hover:w-10 ${
+                      isFinale ? 'bg-amber-500' : 'bg-[var(--accent-primary)]'
+                    }`} />
+                    <span className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
+                      isFinale ? 'text-amber-600' : 'text-[var(--accent-primary)]'
+                    }`}>{card.label}</span>
                   </div>
                 </div>
-
-                <p className="text-sm leading-7 text-red-100/50 group-hover:text-red-100/80 transition-colors">
-                  {card.description}
-                </p>
-
-                {/* Bottom label */}
-                <div className="mt-6 flex items-center gap-2">
-                  <span className="h-1 w-4 rounded-full bg-red-600/60 group-hover:w-6 group-hover:bg-red-500 transition-all duration-300" />
-                  <span className="text-xs uppercase tracking-[0.2em] text-red-400 font-medium">{card.label}</span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
   )
-}
+}

@@ -2,8 +2,7 @@ import './index.css'
 import './i18n' // Import i18n configuration
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import Navbar from './components/Navbar'
-import FloatingParticles from './components/FloatingParticles'
+import Layout from './components/Layout'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import Concept from './sections/Concept'
@@ -11,8 +10,8 @@ import HowItWorks from './sections/HowItWorks'
 import TheAlmighty from './sections/TheAlmighty'
 import EliminationFinale from './sections/EliminationFinale'
 import Hosts from './sections/Hosts'
-import Footer from './components/Footer'
 import Lenis from 'lenis'
+import { useTheme } from './context/ThemeContext'
 
 const sectionFade = {
   hidden: { opacity: 0, y: 32 },
@@ -20,12 +19,8 @@ const sectionFade = {
 }
 
 function App() {
-  
+  const { isDarkMode } = useTheme()
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-
-  useEffect(() => {
-  document.documentElement.classList.add('dark')
-}, [])
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -56,41 +51,34 @@ function App() {
   }, [])
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#1A0A0A] text-[#FAFAFA] transition-colors duration-500 dark:bg-[#1A0A0A] dark:text-[#FAFAFA]">
-      <FloatingParticles />
-
+    <Layout>
       {/* Red mouse glow */}
       <div
-        className="pointer-events-none fixed left-0 top-0 h-96 w-96 rounded-full bg-gradient-to-br from-red-600/20 to-transparent blur-3xl z-0"
+        className="pointer-events-none fixed left-0 top-0 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,var(--accent-primary),transparent_70%)] opacity-10 blur-3xl z-0"
         style={{ transform: `translate(${mousePosition.x - 192}px, ${mousePosition.y - 192}px)` }}
       />
 
-      {/* Red ambient top glow */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_top_right,_rgba(200,16,46,0.18),_transparent_35%)]" />
+      {/* Hero Section - Edge-to-Edge */}
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+        <Hero isDarkMode={isDarkMode} />
+      </motion.div>
 
-      <div className="relative overflow-hidden">
-        <Navbar />
-        <main className="mx-auto max-w-7xl px-6 pb-16 pt-24 sm:px-8 lg:px-12">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <Hero />
-          </motion.div>
-
-          {[About, Concept, HowItWorks, TheAlmighty, EliminationFinale, Hosts].map((Section, i) => (
-            <motion.section
-              key={i}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={sectionFade}
-              className="mt-24"
-            >
-              <Section />
-            </motion.section>
-          ))}
-        </main>
+      {/* Rest of the content - Constrained Container */}
+      <div className="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-12">
+        {[About, Concept, HowItWorks, EliminationFinale, TheAlmighty, Hosts].map((Section, i) => (
+          <motion.section
+            key={i}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={sectionFade}
+            className="mt-24"
+          >
+            <Section isDarkMode={isDarkMode} />
+          </motion.section>
+        ))}
       </div>
-      <Footer />
-    </div>
+    </Layout>
   )
 }
 
